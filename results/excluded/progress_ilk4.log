@@ -1,0 +1,5 @@
+0 done, 245 to do
+[1/245] ok ('C', 'bert', 128, 16, 0, 25000, 'dynamic', 'sdpa') 242s
+[2/245] ok ('C', 'distilbert', 512, 16, 0, 25000, 'bucket', 'sdpa') 242s
+[3/245] ok ('C', 'distilbert', 512, 16, 0, 25000, 'fixed', 'sdpa') 420s
+[4/245] ok ('C', 'bert', 512, 16, 0, 25000, 'dynamic', 'sdpa') 830s

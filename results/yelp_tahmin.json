@@ -1,0 +1,275 @@
+{
+ "created": "2026-12-16T05:13:52",
+ "rows": [
+  {
+   "model": "bert",
+   "policy": "fixed",
+   "seed": 0,
+   "padded_tokens": 12800000,
+   "full_j": 42973.763303690816,
+   "tokens_only_j": 46282.334895557666,
+   "constant_power_j": 40986.658216828975
+  },
+  {
+   "model": "bert",
+   "policy": "fixed",
+   "seed": 1,
+   "padded_tokens": 12800000,
+   "full_j": 42973.763303690816,
+   "tokens_only_j": 46282.334895557666,
+   "constant_power_j": 40986.658216828975
+  },
+  {
+   "model": "bert",
+   "policy": "fixed",
+   "seed": 2,
+   "padded_tokens": 12800000,
+   "full_j": 42973.763303690816,
+   "tokens_only_j": 46282.334895557666,
+   "constant_power_j": 40986.658216828975
+  },
+  {
+   "model": "bert",
+   "policy": "fixed",
+   "seed": 3,
+   "padded_tokens": 12800000,
+   "full_j": 42973.763303690816,
+   "tokens_only_j": 46282.334895557666,
+   "constant_power_j": 40986.658216828975
+  },
+  {
+   "model": "bert",
+   "policy": "fixed",
+   "seed": 4,
+   "padded_tokens": 12800000,
+   "full_j": 42973.763303690816,
+   "tokens_only_j": 46282.334895557666,
+   "constant_power_j": 40986.658216828975
+  },
+  {
+   "model": "bert",
+   "policy": "dynamic",
+   "seed": 0,
+   "padded_tokens": 11144296,
+   "full_j": 36827.31789350889,
+   "tokens_only_j": 40295.62809743935,
+   "constant_power_j": 35074.724126932815
+  },
+  {
+   "model": "bert",
+   "policy": "dynamic",
+   "seed": 1,
+   "padded_tokens": 11177336,
+   "full_j": 36947.299385965554,
+   "tokens_only_j": 40415.09437438851,
+   "constant_power_j": 35189.653217044826
+  },
+  {
+   "model": "bert",
+   "policy": "dynamic",
+   "seed": 2,
+   "padded_tokens": 11245216,
+   "full_j": 37207.79452162767,
+   "tokens_only_j": 40660.53538163151,
+   "constant_power_j": 35441.71999167275
+  },
+  {
+   "model": "bert",
+   "policy": "dynamic",
+   "seed": 3,
+   "padded_tokens": 11202112,
+   "full_j": 37037.960815581726,
+   "tokens_only_j": 40504.67961887072,
+   "constant_power_j": 35276.62215444142
+  },
+  {
+   "model": "bert",
+   "policy": "dynamic",
+   "seed": 4,
+   "padded_tokens": 11181856,
+   "full_j": 36966.83337439895,
+   "tokens_only_j": 40431.4378238985,
+   "constant_power_j": 35208.93111014802
+  },
+  {
+   "model": "bert",
+   "policy": "bucket",
+   "seed": 0,
+   "padded_tokens": 4238800,
+   "full_j": 14476.120228063934,
+   "tokens_only_j": 15326.684465257018,
+   "constant_power_j": 14159.561307218175
+  },
+  {
+   "model": "bert",
+   "policy": "bucket",
+   "seed": 1,
+   "padded_tokens": 4238768,
+   "full_j": 14477.275180518183,
+   "tokens_only_j": 15326.568759419779,
+   "constant_power_j": 14160.898416393718
+  },
+  {
+   "model": "bert",
+   "policy": "bucket",
+   "seed": 2,
+   "padded_tokens": 4238912,
+   "full_j": 14477.459929747763,
+   "tokens_only_j": 15327.089435687354,
+   "constant_power_j": 14161.013987183718
+  },
+  {
+   "model": "bert",
+   "policy": "bucket",
+   "seed": 3,
+   "padded_tokens": 4238992,
+   "full_j": 14477.355948121907,
+   "tokens_only_j": 15327.378700280451,
+   "constant_power_j": 14160.84275984404
+  },
+  {
+   "model": "bert",
+   "policy": "bucket",
+   "seed": 4,
+   "padded_tokens": 4238752,
+   "full_j": 14477.012936617164,
+   "tokens_only_j": 15326.51090650116,
+   "constant_power_j": 14160.610151571407
+  },
+  {
+   "model": "distilbert",
+   "policy": "fixed",
+   "seed": 0,
+   "padded_tokens": 12800000,
+   "full_j": 21538.79570913357,
+   "tokens_only_j": 23736.450078676447,
+   "constant_power_j": 20394.02049399742
+  },
+  {
+   "model": "distilbert",
+   "policy": "fixed",
+   "seed": 1,
+   "padded_tokens": 12800000,
+   "full_j": 21538.79570913357,
+   "tokens_only_j": 23736.450078676447,
+   "constant_power_j": 20394.02049399742
+  },
+  {
+   "model": "distilbert",
+   "policy": "fixed",
+   "seed": 2,
+   "padded_tokens": 12800000,
+   "full_j": 21538.79570913357,
+   "tokens_only_j": 23736.450078676447,
+   "constant_power_j": 20394.02049399742
+  },
+  {
+   "model": "distilbert",
+   "policy": "fixed",
+   "seed": 3,
+   "padded_tokens": 12800000,
+   "full_j": 21538.79570913357,
+   "tokens_only_j": 23736.450078676447,
+   "constant_power_j": 20394.02049399742
+  },
+  {
+   "model": "distilbert",
+   "policy": "fixed",
+   "seed": 4,
+   "padded_tokens": 12800000,
+   "full_j": 21538.79570913357,
+   "tokens_only_j": 23736.450078676447,
+   "constant_power_j": 20394.02049399742
+  },
+  {
+   "model": "distilbert",
+   "policy": "dynamic",
+   "seed": 0,
+   "padded_tokens": 11144296,
+   "full_j": 18486.569861462132,
+   "tokens_only_j": 20666.09575515575,
+   "constant_power_j": 17491.287559099143
+  },
+  {
+   "model": "distilbert",
+   "policy": "dynamic",
+   "seed": 1,
+   "padded_tokens": 11177336,
+   "full_j": 18546.114753288937,
+   "tokens_only_j": 20727.365466921336,
+   "constant_power_j": 17547.682502542557
+  },
+  {
+   "model": "distilbert",
+   "policy": "dynamic",
+   "seed": 2,
+   "padded_tokens": 11245216,
+   "full_j": 18675.58697317469,
+   "tokens_only_j": 20853.242828744817,
+   "constant_power_j": 17671.556652487176
+  },
+  {
+   "model": "distilbert",
+   "policy": "dynamic",
+   "seed": 3,
+   "padded_tokens": 11202112,
+   "full_j": 18591.118063861642,
+   "tokens_only_j": 20773.310333104873,
+   "constant_power_j": 17590.3667842076
+  },
+  {
+   "model": "distilbert",
+   "policy": "dynamic",
+   "seed": 4,
+   "padded_tokens": 11181856,
+   "full_j": 18555.852108266885,
+   "tokens_only_j": 20735.747400855365,
+   "constant_power_j": 17557.183647680355
+  },
+  {
+   "model": "distilbert",
+   "policy": "bucket",
+   "seed": 0,
+   "padded_tokens": 4238800,
+   "full_j": 7431.545950087997,
+   "tokens_only_j": 7860.473796366697,
+   "constant_power_j": 7264.703367466544
+  },
+  {
+   "model": "distilbert",
+   "policy": "bucket",
+   "seed": 1,
+   "padded_tokens": 4238768,
+   "full_j": 7432.136632782697,
+   "tokens_only_j": 7860.4144552415,
+   "constant_power_j": 7265.376430887192
+  },
+  {
+   "model": "distilbert",
+   "policy": "bucket",
+   "seed": 2,
+   "padded_tokens": 4238912,
+   "full_j": 7432.22366570108,
+   "tokens_only_j": 7860.681490304885,
+   "constant_power_j": 7265.428630666987
+  },
+  {
+   "model": "distilbert",
+   "policy": "bucket",
+   "seed": 3,
+   "padded_tokens": 4238992,
+   "full_j": 7432.1666308257445,
+   "tokens_only_j": 7860.829843117877,
+   "constant_power_j": 7265.339349375682
+  },
+  {
+   "model": "distilbert",
+   "policy": "bucket",
+   "seed": 4,
+   "padded_tokens": 4238752,
+   "full_j": 7432.003675198038,
+   "tokens_only_j": 7860.384784678902,
+   "constant_power_j": 7265.2322587127455
+  }
+ ]
+}

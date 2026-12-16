@@ -1,0 +1,121 @@
+torch 2.11.0+cu128, NVIDIA GeForce RTX 4050 Laptop GPU, batch 8, train step = fwd+bwd+clip+AdamW
+
+### bert L=64: wall 53.3 ms/step, GPU busy 46.9 ms/step, kernel launches/step 1097, hidden_act=gelu, hidden_dropout=0.1, attn_dropout=0.1, emb=768, intermediate=3072
+  gemm                 36.78 ms   78.4%
+  copy/cast             5.83 ms   12.4%
+  elementwise/other     0.98 ms    2.1%
+  attention             0.91 ms    1.9%
+  tanh/gelu             0.89 ms    1.9%
+  layernorm             0.75 ms    1.6%
+  reduce                0.54 ms    1.1%
+  dropout               0.26 ms    0.5%
+  softmax               0.00 ms    0.0%
+  top kernels:
+      17.38 ms  _ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_impl_cu_8b44fa2325multi_tensor_apply_kernelINS1_32FusedOpti
+       5.00 ms  _ZN2at6native63_GLOBAL__N__7533ee63_30_ForeachBinaryOpScalarTensor_cu_64fe0ca525multi_tensor_apply_kernelINS1_
+       4.08 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn
+       2.90 ms  _ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUl
+       2.62 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt
+       2.60 ms  _ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_
+       2.44 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn
+       2.40 ms  _ZN2at6native51_GLOBAL__N__1d6a0e9b_18_ForeachReduceOp_cu_b83ec48c25multi_tensor_apply_kernelINS1_18TensorList
+
+### albert L=64: wall 37.0 ms/step, GPU busy 29.2 ms/step, kernel launches/step 1220, hidden_act=gelu_new, hidden_dropout=0, attn_dropout=0, emb=128, intermediate=3072
+  gemm                 14.76 ms   50.5%
+  elementwise/other     6.00 ms   20.5%
+  copy/cast             4.39 ms   15.0%
+  tanh/gelu             2.27 ms    7.8%
+  layernorm             0.70 ms    2.4%
+  attention             0.57 ms    1.9%
+  reduce                0.54 ms    1.8%
+  dropout               0.00 ms    0.0%
+  softmax               0.00 ms    0.0%
+  top kernels:
+       4.08 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn
+       2.62 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt
+       2.56 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn
+       2.30 ms  _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EEEEviT0
+       1.91 ms  _ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_impl_cu_8b44fa2325multi_tensor_apply_kernelINS1_32FusedOpti
+       1.50 ms  ampere_bf16_s1688gemm_bf16_128x64_sliced1x2_ldg8_f2f_nt
+       1.44 ms  _ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_
+       1.35 ms  _ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8EEvNT_6ParamsE
+
+### albert+gelu L=64: wall 31.7 ms/step, GPU busy 21.9 ms/step, kernel launches/step 944, hidden_act=gelu, hidden_dropout=0, attn_dropout=0, emb=128, intermediate=3072
+  gemm                 15.26 ms   69.6%
+  elementwise/other     2.45 ms   11.2%
+  copy/cast             1.33 ms    6.1%
+  tanh/gelu             0.99 ms    4.5%
+  layernorm             0.76 ms    3.5%
+  attention             0.60 ms    2.7%
+  reduce                0.53 ms    2.4%
+  dropout               0.00 ms    0.0%
+  softmax               0.00 ms    0.0%
+  top kernels:
+       4.13 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn
+       2.63 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt
+       2.57 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn
+       2.22 ms  _ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_impl_cu_8b44fa2325multi_tensor_apply_kernelINS1_32FusedOpti
+       1.90 ms  _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EEEEviT0
+       1.52 ms  ampere_bf16_s1688gemm_bf16_128x64_sliced1x2_ldg8_f2f_nt
+       1.36 ms  _ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8EEvNT_6ParamsE
+       0.70 ms  _ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_26GeluBackwardCUDAKernelImplERNS_18TensorIteratorBaseE
+
+### bert L=512: wall 199.4 ms/step, GPU busy 197.5 ms/step, kernel launches/step 1239, hidden_act=gelu, hidden_dropout=0.1, attn_dropout=0.1, emb=768, intermediate=3072
+  gemm                110.08 ms   55.7%
+  attention            37.87 ms   19.2%
+  copy/cast            18.23 ms    9.2%
+  layernorm            11.55 ms    5.9%
+  tanh/gelu             7.97 ms    4.0%
+  elementwise/other     7.23 ms    3.7%
+  reduce                2.88 ms    1.5%
+  dropout               1.65 ms    0.8%
+  softmax               0.00 ms    0.0%
+  top kernels:
+      31.58 ms  _Z49fmha_cutlassB_bf16_aligned_64x64_k64_dropout_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7cutl
+      28.56 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt
+      28.43 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn
+      18.60 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn
+      17.39 ms  _ZN2at6native52_GLOBAL__N__aed75f65_19_fused_adamw_impl_cu_8b44fa2325multi_tensor_apply_kernelINS1_32FusedOpti
+       9.70 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_tn
+       8.36 ms  _ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUl
+       6.40 ms  _ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_
+
+### albert L=512: wall 308.9 ms/step, GPU busy 306.4 ms/step, kernel launches/step 1364, hidden_act=gelu_new, hidden_dropout=0, attn_dropout=0, emb=128, intermediate=3072
+  gemm                 88.47 ms   28.9%
+  elementwise/other    86.79 ms   28.3%
+  copy/cast            67.05 ms   21.9%
+  tanh/gelu            30.82 ms   10.1%
+  attention            20.10 ms    6.6%
+  layernorm            10.48 ms    3.4%
+  reduce                2.70 ms    0.9%
+  dropout               0.00 ms    0.0%
+  softmax               0.00 ms    0.0%
+  top kernels:
+      34.44 ms  _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEE
+      28.56 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt
+      28.47 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn
+      24.46 ms  _ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUl
+      20.58 ms  _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEE
+      18.84 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn
+      17.05 ms  _ZN2at6native27unrolled_elementwise_kernelINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEESt5ar
+      16.04 ms  _Z52fmha_cutlassB_bf16_aligned_64x64_k64_seqaligned_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7c
+
+### albert+gelu L=512: wall 150.3 ms/step, GPU busy 148.2 ms/step, kernel launches/step 1087, hidden_act=gelu, hidden_dropout=0, attn_dropout=0, emb=128, intermediate=3072
+  gemm                 88.63 ms   59.8%
+  attention            20.14 ms   13.6%
+  copy/cast            10.68 ms    7.2%
+  layernorm            10.40 ms    7.0%
+  elementwise/other     7.95 ms    5.4%
+  tanh/gelu             7.73 ms    5.2%
+  reduce                2.70 ms    1.8%
+  dropout               0.00 ms    0.0%
+  softmax               0.00 ms    0.0%
+  top kernels:
+      28.60 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt
+      28.50 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn
+      18.92 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn
+      16.08 ms  _Z52fmha_cutlassB_bf16_aligned_64x64_k64_seqaligned_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7c
+       9.90 ms  ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_tn
+       5.27 ms  _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEESt5arrayIPcLy3EEEEviT0_T1_
+       4.63 ms  _ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_26GeluBackwardCUDAKernelImplERNS_18TensorIteratorBaseE
+       4.52 ms  _ZN2at6native53_GLOBAL__N__87a90936_20_layer_norm_kernel_cu_3ff0b71f39layer_norm_grad_input_kernel_vectorizedI

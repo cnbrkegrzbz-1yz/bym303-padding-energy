@@ -1,0 +1,15 @@
+# Only the submission contents are tracked (same as src/pack.py)
+.venv/
+data/
+yedek/
+teslim/
+DURUM.md
+report/kaynaklar/
+report/denetim/
+report/rapor_taslak.md
+__pycache__/
+*.pyc
+*.tmp
+results/*.log
+report/latex/*.log
+report/latex/*.aux

@@ -1,0 +1,22 @@
+distilbert-base-uncased act gelu drop 0.1
+C:\Users\Asus\algoritma-proje\.venv\Lib\site-packages\torch\profiler\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+  sdpa full 88.3 ex/s 782 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  sdpa pad 86.5 ex/s 795 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  eager full 51.2 ex/s 1336 MB []
+  eager pad 50.3 ex/s 1338 MB []
+albert-base-v2 act gelu_new drop 0
+  sdpa full 26.6 ex/s 1738 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  sdpa pad 26.3 ex/s 1764 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  eager full 19.0 ex/s 2601 MB []
+  eager pad 18.9 ex/s 2602 MB []
+bert-base-uncased act gelu drop 0.1
+  sdpa full 41.4 ex/s 1437 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  sdpa pad 43.1 ex/s 1453 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  eager full 25.5 ex/s 2490 MB []
+  eager pad 25.5 ex/s 2490 MB []
+roberta-base act gelu drop 0.1
+  sdpa full 40.8 ex/s 1495 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  sdpa pad 43.6 ex/s 1511 MB ['aten::_efficient_attention_forward', 'aten::_scaled_dot_product_efficient_attention', 'aten::scaled_dot_product_attention']
+  eager full 25.7 ex/s 2546 MB []
+  eager pad 25.4 ex/s 2544 MB []

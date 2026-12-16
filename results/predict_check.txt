@@ -1,0 +1,30 @@
+
+full_j
+  bert       fixed    predicted  42.97 kJ, measured  42.58 kJ, error  +0.9% (5 runs)
+  bert       dynamic  predicted  42.27 kJ, measured  42.02 kJ, error  +0.6% (5 runs)
+  bert       bucket   predicted  22.04 kJ, measured  23.38 kJ, error  -5.8% (5 runs)
+  bert       bucket saving: predicted 48.7%, measured 45.1%, gap +3.6 points
+  distilbert fixed    predicted  21.54 kJ, measured  21.36 kJ, error  +0.8% (5 runs)
+  distilbert dynamic  predicted  21.19 kJ, measured  21.11 kJ, error  +0.4% (5 runs)
+  distilbert bucket   predicted  11.16 kJ, measured  11.84 kJ, error  -5.7% (5 runs)
+  distilbert bucket saving: predicted 48.2%, measured 44.6%, gap +3.6 points
+
+tokens_only_j
+  bert       fixed    predicted  46.28 kJ, measured  42.58 kJ, error  +8.7% (5 runs)
+  bert       dynamic  predicted  45.62 kJ, measured  42.02 kJ, error  +8.6% (5 runs)
+  bert       bucket   predicted  24.36 kJ, measured  23.38 kJ, error  +4.2% (5 runs)
+  bert       bucket saving: predicted 47.4%, measured 45.1%, gap +2.3 points
+  distilbert fixed    predicted  23.74 kJ, measured  21.36 kJ, error +11.1% (5 runs)
+  distilbert dynamic  predicted  23.40 kJ, measured  21.11 kJ, error +10.8% (5 runs)
+  distilbert bucket   predicted  12.49 kJ, measured  11.84 kJ, error  +5.5% (5 runs)
+  distilbert bucket saving: predicted 47.4%, measured 44.6%, gap +2.8 points
+
+constant_power_j
+  bert       fixed    predicted  40.99 kJ, measured  42.58 kJ, error  -3.7% (5 runs)
+  bert       dynamic  predicted  40.31 kJ, measured  42.02 kJ, error  -4.1% (5 runs)
+  bert       bucket   predicted  21.13 kJ, measured  23.38 kJ, error  -9.6% (5 runs)
+  bert       bucket saving: predicted 48.4%, measured 45.1%, gap +3.4 points
+  distilbert fixed    predicted  20.39 kJ, measured  21.36 kJ, error  -4.5% (5 runs)
+  distilbert dynamic  predicted  20.06 kJ, measured  21.11 kJ, error  -5.0% (5 runs)
+  distilbert bucket   predicted  10.67 kJ, measured  11.84 kJ, error  -9.9% (5 runs)
+  distilbert bucket saving: predicted 47.7%, measured 44.6%, gap +3.1 points
