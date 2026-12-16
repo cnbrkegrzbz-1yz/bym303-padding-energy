@@ -84,3 +84,8 @@ Kod: `src/ext.py` (experiment.py değiştirilmedi; onun Meter, TokenData, forwar
 - Kilitli tahmin (sha256 `results/yelp_tahmin.sha256`) 05:13'te D'den önce kilitlendi; sonuç `results/predict_score.txt`: hücre hataları ≤ %6,1 (ölçüt sağlandı); gruplama kazancı farkı DistilBERT 2,8 puan (sağlandı), BERT 3,03 puan (ölçüt kaçırıldı). Model kilitten sonra değiştirilmedi.
 - W ölçütü (w256 kazancı ≥ tam sıralamanın %80'i): sağlandı (%88,5 / %88,2). M: doğruluk farkı −0,09 puan, GA [−0,25, +0,08] → eşdeğer.
 - ALBERT tanısı (`src/albert_profile.py`, `results/albert_profile.txt`) sonuçlar görüldükten sonra yapılan, protokol dışı bir açıklayıcı denemedir: yalnız adım süresi ve çekirdek dağılımı ölçülür, enerji ve doğruluk ölçülmez; ana sonuçları değiştirmez.
+
+## Ek 10 (2026-12-16, teslimden önce; yalnız yeniden üretilebilirlik)
+- `requirements.txt` başına `--extra-index-url https://download.pytorch.org/whl/cu128` eklendi (CUDA'lı torch kurulabilsin diye). Paket sürümleri değişmedi.
+- `src/cpu_energy.py`: güç kaydı klasörü `C:/Users/Asus/...` yerine `Path.home()`, dosya deseni `kayit_202612*.csv` yerine `kayit_*.csv`. `analyze.py` çıktısı değişiklikten önce ve sonra birebir aynı.
+- README (TR/EN) kurulum, veri indirme, analiz ve tam koşum adımlarıyla yeniden yazıldı. Ölçüm, analiz ve sonuçlar değişmedi.

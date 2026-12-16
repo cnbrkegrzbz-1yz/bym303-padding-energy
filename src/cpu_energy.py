@@ -10,14 +10,14 @@ import numpy as np
 import pandas as pd
 
 # Copies in results/cpu_log are read too, because the logger deletes files after 7 days.
-DIRS = [Path("C:/Users/Asus/IsiKayit/kayitlar"), Path(__file__).resolve().parents[1] / "results/cpu_log"]
+DIRS = [Path.home() / "IsiKayit/kayitlar", Path(__file__).resolve().parents[1] / "results/cpu_log"]
 MAX_GAP_S = 10
 
 
 @lru_cache(maxsize=1)
 def power_log():
     files = {}
-    for f in (f for d in DIRS for f in d.glob("kayit_202612*.csv")):
+    for f in (f for d in DIRS for f in d.glob("kayit_*.csv")):
         if f.name not in files or f.stat().st_size > files[f.name].stat().st_size:
             files[f.name] = f  # a copy taken while logging is shorter than the live file
     parts = [pd.read_csv(f, sep=";", decimal=",", usecols=["Zaman", "CPU_Guc_W"], on_bad_lines="skip")
